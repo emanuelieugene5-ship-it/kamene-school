@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced Web GIS - Click Map</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <style>
+        body {
+            margin: 0;
+        }
+
+        #map {
+            height: 100vh;
+        }
+
+        .panel {
+            position: absolute;
+            z-index: 1000;
+            background: white;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 6px;
+            font-family: Arial;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="panel">
+    🗺️ Click anywhere on the map to add a point
+</div>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+    // Create map
+    var map = L.map('map').setView([-6.7924, 39.2083], 12);
+
+    // Base map
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // CLICK EVENT (ADVANCED GIS FEATURE)
+    map.on('click', function(e) {
+
+        var lat = e.latlng.lat;
+        var lng = e.latlng.lng;
+
+        // Add marker
+        L.marker([lat, lng]).addTo(map)
+            .bindPopup("Point added at:<br>" + lat.toFixed(5) + ", " + lng.toFixed(5))
+            .openPopup();
+
+        console.log("GIS Point:", lat, lng);
+    });
+</script>
+
+</body>
+</html>
